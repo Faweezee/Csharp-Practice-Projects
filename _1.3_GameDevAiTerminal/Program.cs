@@ -5,7 +5,7 @@
         static async Task Main(string[] args)
         {
             Console.Title = "AI Terminal";
-            Console.ForegroundColor = ConsoleColor.Green; // Let's give it that retro terminal look
+            Console.ForegroundColor = ConsoleColor.Green;
 
             Console.WriteLine("INITIALIZING SECURE CONNECTION...");
 
@@ -19,10 +19,9 @@
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ex.Message);
-                return; // Stop the program if the key is missing
+                return; 
             }
 
-            // The Chat Loop
             while (true)
             {
                 Console.ForegroundColor = ConsoleColor.White;
@@ -36,13 +35,12 @@
 
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    continue; // Skip empty inputs
+                    continue;
                 }
 
                 Console.ForegroundColor = ConsoleColor.DarkGray;
                 Console.WriteLine("PROCESSING...");
 
-                // Call the AI Service
                 string response = await aiService.GenerateSciFiLore(input);
 
                 Console.ForegroundColor = ConsoleColor.Green;
