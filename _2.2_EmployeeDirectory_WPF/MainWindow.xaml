@@ -1,0 +1,61 @@
+﻿<Window x:Class="_2._2_EmployeeDirectory_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_2._2_EmployeeDirectory_WPF"
+        mc:Ignorable="d"
+        Title="Employee Directory" Height="400" Width="650"
+        ResizeMode="NoResize"
+        Background="LightCyan">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.9*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50px"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Rectangle Grid.Column="0" Grid.Row="1">
+            <Rectangle.Fill>
+                <SolidColorBrush Color="LightBlue"></SolidColorBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2">
+            <Rectangle.Fill>
+                <SolidColorBrush Color="#9ceaef"></SolidColorBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <Label Content="Employee Directory" FontSize="30" Foreground="Navy" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2" Grid.Column="0"/>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <Label Content="Search Bar" Foreground="Navy" FontSize="15" Margin="15 10  0  0" Padding="0"/>
+            <TextBox x:Name="SearchBar" Margin="16 0 45 15" TextChanged="SearchBar_TextChanged" PreviewTextInput="TextValidationTextBox"/>
+            <DataGrid x:Name="EmployeeGrid" Grid.Column="1" Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical" Grid.Column="0" Grid.Row="1">
+            <Label Content="New Employee Form" Foreground="Navy" Grid.Row="1" Grid.Column="0" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+            <Rectangle Grid.Column="0" Grid.Row="1" Height="2px" VerticalAlignment="Top" Margin="15 0 15 10">
+                <Rectangle.Fill>
+                    <SolidColorBrush Color="Navy"></SolidColorBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Label Content="First Name" Foreground="Navy" Grid.Row="1" Grid.Column="0" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox x:Name="FirstNameTextBox" Margin="6 0 15 5" PreviewTextInput="TextValidationTextBox"/>
+
+            <Label Content="Last Name" Foreground="Navy" Grid.Row="1" Grid.Column="0" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox x:Name="LastNameTextBox" Margin="6 0 15 5" PreviewTextInput="TextValidationTextBox"/>
+
+            <Label Content="Department" Foreground="Navy" Grid.Row="1" Grid.Column="0" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox x:Name="DepartmentTextBox" Margin="6 0 15 5"/>
+
+            <Label Content="Email" Foreground="Navy" Grid.Row="1" Grid.Column="0" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox x:Name="EmailTextBox" Margin="6 0 15 5"/>
+
+            <Button Content="Add Employee" Margin="15 10 15 0" HorizontalAlignment="Center" VerticalAlignment="Top" Click="AddEmployeeButton_Click" Foreground="Navy" Background="LightCyan" Padding="5" BorderThickness="1" BorderBrush="Navy"/>
+        </StackPanel>
+    </Grid>
+</Window>

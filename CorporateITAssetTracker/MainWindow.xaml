@@ -1,0 +1,101 @@
+﻿<Window x:Class="CorporateITAssetTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CorporateITAssetTracker"
+        mc:Ignorable="d"
+        Title="Asset Tracker" Height="562.5" Width="1100"
+        Background="#e1ecf7">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.85*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50px"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="180px"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Corporate IT Asset Tracker" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Foreground="#71a5de" Margin="10 0 0 0"/>
+
+        <StackPanel  Grid.Row="1" Grid.Column="0" Orientation="Vertical">
+            <TextBox x:Name="SearchBox" Margin="10 20 10 0" FontSize="14" TextChanged="SearchBox_TextChanged"/>
+            <DataGrid x:Name="PersonnelDataGrid" SelectionChanged="PersonnelDataGrid_SelectionChanged" Margin="10 10 10 10"/>
+        </StackPanel>
+
+        <Rectangle Grid.Row="2">
+            <Rectangle.Stroke>
+                <SolidColorBrush>Black</SolidColorBrush>
+            </Rectangle.Stroke>
+            <Rectangle.Fill >
+                <SolidColorBrush>#aecbeb</SolidColorBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0">
+            <Label Content="New Employee Form:" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="2" Grid.Column="0" Foreground="#f8f9fb" Margin="10 0 0 0"/>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Full Name:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="10 0 0 0"/>
+                <Label Content="Department:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="100 0 0 0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="FullNameTextBox" Margin="10 0 10 0" FontSize="14" Width="165"/>
+                <TextBox x:Name="DepartmentTextBox" Margin="20 0 10 0" FontSize="14" Width="165"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Email:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="10 0 0 0"/>
+                    <TextBox x:Name="EmailTextBox" Margin="10 0 0 0" FontSize="14" Width="165" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                </StackPanel>
+                <Button Content="Add Employee" Margin="30 10 0 0" VerticalAlignment="Center" Foreground="#71a5de" Background="#e1ecf7" FontSize="14" Width="165" Click="AddEmployeeButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Rectangle Grid.Row="2" Grid.Column="1">
+            <Rectangle.Stroke>
+                <SolidColorBrush>Black</SolidColorBrush>
+            </Rectangle.Stroke>
+            <Rectangle.Fill >
+                <SolidColorBrush>#00406c</SolidColorBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Assets assigned to: " FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Foreground="#71a5de" Margin="10 0 0 0"/>
+                <Label x:Name="PersonnelNameLabel" Content="" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#00406c" Margin="0"/>
+            </StackPanel>
+            <DataGrid x:Name="AssetsDataGrid" Margin="10 10 10 10"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="1">
+            <Label Content="Assign New Asset:" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="2" Grid.Column="0" Foreground="#f8f9fb" Margin="10 0 0 0"/>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Asset Name:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="10 0 0 0"/>
+                <Label Content="Category:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="100 0 0 0"/>
+                <Label Content="Serial Number:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="100 0 0 0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="AssetNameTextBox" Margin="10 0 10 0" FontSize="14" Width="165"/>
+                <TextBox x:Name="CategoryTextBox" Margin="25 0 10 0" FontSize="14" Width="165"/>
+                <TextBox x:Name="SerialNumberTextBox" Margin="8 0 10 0" FontSize="14" Width="165"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Issue Date:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="10 0 0 0"/>
+                    <TextBox x:Name="IssueDateTextBox" Margin="10 0 0 0" FontSize="14" Width="165" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Expiry Date:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="35 0 0 0"/>
+                    <TextBox x:Name="ExpiryDateTextBox" Margin="35 0 0 0" FontSize="14" Width="165" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                </StackPanel>
+                <StackPanel Orientation="Vertical">
+                    <Label Content="Employee Id:" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#f8f9fb" Margin="20 0 0 0"/>
+                    <TextBox x:Name="ownerIdTextBox" Margin="20 0 0 0" FontSize="14" Width="165" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                </StackPanel>
+            </StackPanel>
+                <Button Content="Assign Asset" Margin="10 10 0 0" VerticalAlignment="Center" Foreground="#71a5de" Background="#e1ecf7" FontSize="14" Width="105" Height="25" Click="AssignAsset_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
